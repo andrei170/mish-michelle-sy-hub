@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Built For Michelle Sy | AG Consulting</title>
+<style>
+  :root{
+    --black:#000000;
+    --surface:#0A0A0F;
+    --gold-a:#D4A84B;
+    --gold-b:#B8922E;
+    --gold:#C9973A;
+    --white:#FFFFFF;
+    --grey:#9A9AA5;
+    --border:rgba(255,255,255,0.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--black);
+    color:var(--white);
+    font-family:'Inter','Open Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-weight:800;line-height:1.15;letter-spacing:-0.02em;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px;}
+  .gold-text{
+    background:linear-gradient(135deg,var(--gold-a),var(--gold-b));
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:var(--gold);
+  }
+  .muted{color:var(--grey);}
+
+  /* TOP BAR */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(0,0,0,0.72);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+    padding:14px 0;
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .wordmark{font-weight:800;font-size:1.25rem;letter-spacing:0.04em;}
+  .wordmark .ag{background:linear-gradient(135deg,var(--gold-a),var(--gold-b));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+  .wordmark .co{color:var(--white);font-weight:700;letter-spacing:0.12em;font-size:0.7rem;margin-left:6px;text-transform:uppercase;}
+  .topbar .tag{font-size:0.72rem;color:var(--grey);text-transform:uppercase;letter-spacing:0.14em;}
+
+  /* HEADER */
+  header.hero{
+    padding:78px 0 56px;
+    background:
+      radial-gradient(900px 420px at 50% -10%, rgba(201,151,58,0.16), transparent 60%),
+      var(--black);
+    text-align:center;
+  }
+  .pill{
+    display:inline-block;
+    border:1px solid rgba(201,151,58,0.45);
+    color:var(--gold);
+    background:rgba(201,151,58,0.06);
+    border-radius:999px;
+    padding:7px 16px;
+    font-size:0.74rem;
+    font-weight:700;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    margin-bottom:26px;
+  }
+  header.hero h1{font-size:clamp(2rem,6vw,3.4rem);margin-bottom:22px;}
+  .brand-row{
+    display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;
+    margin:28px 0 22px;
+  }
+  .brand-chip{
+    border:1px solid var(--border);
+    background:rgba(255,255,255,0.03);
+    border-radius:14px;
+    padding:16px 24px;
+    min-width:200px;
+  }
+  .brand-chip .label{font-size:0.66rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--grey);margin-bottom:6px;}
+  .brand-chip .name{font-weight:800;font-size:1.25rem;}
+  .brand-x{color:var(--grey);font-weight:700;font-size:1.2rem;}
+  header.hero .sub{font-size:clamp(1rem,2.4vw,1.18rem);color:var(--grey);max-width:660px;margin:0 auto;}
+
+  /* STATS */
+  .stats{
+    background:var(--surface);
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    padding:40px 0;
+  }
+  .stats .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:center;}
+  .stat .num{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;}
+  .stat .lbl{font-size:0.8rem;color:var(--grey);letter-spacing:0.06em;text-transform:uppercase;margin-top:4px;}
+
+  /* SECTIONS */
+  section.block{padding:62px 0 18px;}
+  .eyebrow{font-size:0.74rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px;text-align:center;}
+  .block h2{font-size:clamp(1.6rem,4.5vw,2.4rem);text-align:center;margin-bottom:12px;}
+  .block .intro{text-align:center;color:var(--grey);max-width:640px;margin:0 auto 38px;}
+
+  /* ACCORDION */
+  .acc{display:flex;flex-direction:column;gap:16px;}
+  .card{
+    background:rgba(255,255,255,0.04);
+    border:1px solid var(--border);
+    border-radius:16px;
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    box-shadow:0 18px 50px rgba(0,0,0,0.45);
+    overflow:hidden;
+  }
+  .acc-head{
+    display:flex;align-items:center;gap:16px;
+    padding:22px 24px;cursor:pointer;user-select:none;
+  }
+  .acc-num{
+    flex:0 0 auto;width:40px;height:40px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:0.95rem;
+    color:var(--black);
+    background:linear-gradient(135deg,var(--gold-a),var(--gold-b));
+  }
+  .acc-title{flex:1;font-weight:800;font-size:clamp(1.05rem,2.6vw,1.3rem);}
+  .acc-icon{flex:0 0 auto;color:var(--gold);font-size:1.5rem;font-weight:800;transition:transform .35s ease;line-height:1;}
+  .card.open .acc-icon{transform:rotate(45deg);}
+  .acc-body{max-height:0;overflow:hidden;transition:max-height .45s ease;}
+  .acc-inner{padding:0 24px 26px;color:#D7D7DE;}
+  .acc-inner p{margin-bottom:14px;}
+  .acc-inner strong{color:var(--white);}
+
+  .lead{font-weight:700;color:var(--white);}
+  .subhead{color:var(--gold);font-weight:700;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;margin:20px 0 8px;}
+
+  ul.clean{list-style:none;display:flex;flex-direction:column;gap:10px;}
+  ul.clean li{position:relative;padding-left:24px;}
+  ul.clean li:before{content:"";position:absolute;left:0;top:9px;width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--gold-a),var(--gold-b));}
+
+  .angle, .ad{
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:rgba(255,255,255,0.02);
+    padding:16px 18px;margin-bottom:12px;
+  }
+  .angle .name, .ad .name{font-weight:800;color:var(--white);margin-bottom:4px;}
+  .ad .badge{
+    display:inline-block;font-size:0.64rem;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--gold);border:1px solid rgba(201,151,58,0.4);border-radius:6px;
+    padding:3px 9px;margin-bottom:10px;font-weight:700;
+  }
+  .angle .hl, .ad .hook{color:#EDE3CE;font-style:italic;}
+  .ad .cta{margin-top:8px;color:var(--white);font-weight:700;}
+
+  .beat{display:flex;gap:14px;margin-bottom:14px;align-items:flex-start;}
+  .beat .b-num{flex:0 0 auto;color:var(--gold);font-weight:800;font-size:0.85rem;letter-spacing:0.1em;width:74px;text-transform:uppercase;padding-top:2px;}
+  .beat .b-txt{flex:1;}
+  .beat .b-txt b{color:var(--white);}
+
+  .btn{
+    display:inline-block;
+    background:linear-gradient(135deg,var(--gold-a),var(--gold-b));
+    color:#1a1206;font-weight:800;
+    text-decoration:none;
+    padding:15px 30px;border-radius:12px;
+    letter-spacing:0.02em;
+    box-shadow:0 12px 34px rgba(201,151,58,0.32);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgba(201,151,58,0.45);}
+  .btn.ghost{
+    background:transparent;color:var(--gold);
+    border:1px solid rgba(201,151,58,0.5);box-shadow:none;
+  }
+  .btn-row{margin-top:18px;}
+
+  /* PROCESS */
+  .process{padding:66px 0 24px;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-top:60px;}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:38px;}
+  .step{
+    border:1px solid var(--border);border-radius:14px;
+    background:rgba(255,255,255,0.03);
+    padding:24px 20px;
+  }
+  .step .s-num{
+    font-weight:800;font-size:1.6rem;
+    background:linear-gradient(135deg,var(--gold-a),var(--gold-b));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    margin-bottom:10px;
+  }
+  .step p{color:#D7D7DE;font-size:0.95rem;}
+
+  /* CTA */
+  .cta-final{padding:84px 0;text-align:center;
+    background:radial-gradient(700px 360px at 50% 120%, rgba(201,151,58,0.18), transparent 60%),var(--black);}
+  .cta-final h2{font-size:clamp(1.8rem,5vw,2.8rem);margin-bottom:18px;}
+  .cta-final p{color:var(--grey);max-width:560px;margin:0 auto 30px;font-size:1.08rem;}
+
+  footer{border-top:1px solid var(--border);padding:30px 0;text-align:center;color:var(--grey);font-size:0.82rem;}
+  footer .wordmark{font-size:1rem;margin-bottom:8px;display:inline-block;}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  @media(max-width:760px){
+    .stats .grid{grid-template-columns:1fr;gap:26px;}
+    .steps{grid-template-columns:1fr;}
+    .topbar .tag{display:none;}
+    .acc-head{padding:18px 16px;gap:12px;}
+    .acc-inner{padding:0 16px 22px;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="wrap">
+      <div class="wordmark"><span class="ag">AG</span><span class="co">Consulting</span></div>
+      <div class="tag">Built Exclusively For Michelle Sy</div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="pill reveal">Built Exclusively For Michelle Sy</div>
+      <h1 class="reveal">Your High-Ticket Offer, <span class="gold-text">Built And Ready</span></h1>
+      <div class="brand-row reveal">
+        <div class="brand-chip">
+          <div class="label">Built By</div>
+          <div class="name"><span class="gold-text">AG</span> Consulting</div>
+        </div>
+        <div class="brand-x">for</div>
+        <div class="brand-chip">
+          <div class="label">Built For</div>
+          <div class="name">Mish Esthetics</div>
+        </div>
+      </div>
+      <p class="sub reveal">A complete high-ticket offer and marketing package created specifically for your business.</p>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="wrap">
+      <div class="grid">
+        <div class="stat reveal"><div class="num"><span data-count="6">0</span>+</div><div class="lbl">Hours of Research</div></div>
+        <div class="stat reveal"><div class="num" data-count="7">0</div><div class="lbl">Custom Deliverables</div></div>
+        <div class="stat reveal"><div class="num" data-count="2">0</div><div class="lbl">Live Pages</div></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="eyebrow reveal">The Package</div>
+      <h2 class="reveal">Everything We Built For You</h2>
+      <p class="intro reveal">Tap any section to open it. This is real work, built on your actual business, not a template.</p>
+
+      <div class="acc">
+
+        <!-- 1 RESEARCH -->
+        <div class="card reveal">
+          <div class="acc-head"><div class="acc-num">1</div><div class="acc-title">Research Snapshot</div><div class="acc-icon">+</div></div>
+          <div class="acc-body"><div class="acc-inner">
+            <p class="lead">Core finding: You have a trusted brand and a built-in audience. What you do not have is a high-ticket business it can climb into.</p>
+            <p>You have built a trusted lash supply brand (roughly $1M, two LA salons, 600+ students, and a 40,000-artist community since 2019), plus 44K on Instagram. But coaching is just one product sitting among the lash supplies. There is no high-ticket business mentorship for lash artists who want to scale into a six-figure salon and become educators with their own training and product line. No VSL, no application, no funnel routing your audience into it.</p>
+            <div class="subhead">The three gaps</div>
+            <ul class="clean">
+              <li>The high-ticket tier is buried inside the supply catalog.</li>
+              <li>No dedicated funnel, VSL, or application built around it.</li>
+              <li>No nurture sequence pulling the 40K community up the ladder.</li>
+            </ul>
+          </div></div>
+        </div>
+
+        <!-- 2 OFFER -->
+        <div class="card reveal">
+          <div class="acc-head"><div class="acc-num">2</div><div class="acc-title">The High-Ticket Offer: The Lash CEO Mastermind</div><div class="acc-icon">+</div></div>
+          <div class="acc-body"><div class="acc-inner">
+            <p class="lead">A 6 to 12 month group coaching program for lash artists and studio owners who are booked but capped.</p>
+            <p><strong>The promise:</strong> go from booked lash artist to Lash CEO. Premium prices, a salon and team that runs without you, and your own training and product income line.</p>
+            <div class="subhead">The mechanism: The Lash CEO System</div>
+            <ul class="clean">
+              <li><strong>Master Retention and Premium Pricing</strong> so you charge what your work is worth.</li>
+              <li><strong>Build the Salon and Team</strong> so the business runs without your hands on every set.</li>
+              <li><strong>Become the Educator</strong> so you earn from training and products, not just chair time.</li>
+            </ul>
+            <p class="muted" style="margin-top:14px;">Packaged directly from your own path.</p>
+            <div class="subhead">The stack</div>
+            <ul class="clean">
+              <li>Months of group coaching.</li>
+              <li>The full Lash CEO System curriculum.</li>
+              <li>A community of scaling pros.</li>
+              <li>Your existing training, bundled in.</li>
+              <li>Templates that shortcut the build.</li>
+            </ul>
+            <p style="margin-top:16px;">Application-based and premium. This is the program your lash training should grow into, pulled out of the supply catalog and given its own home.</p>
+          </div></div>
+        </div>
+
+        <!-- 3 ANGLES -->
+        <div class="card reveal">
+          <div class="acc-head"><div class="acc-num">3</div><div class="acc-title">Campaign Angles (5)</div><div class="acc-icon">+</div></div>
+          <div class="acc-body"><div class="acc-inner">
+            <div class="angle"><div class="name">1. Booked But Not Rich</div><div class="hl">"You're fully booked and still undercharging. That's a pricing problem, not a talent problem."</div></div>
+            <div class="angle"><div class="name">2. From Artist to Lash CEO</div><div class="hl">"There's a ceiling on what one set of hands can earn."</div></div>
+            <div class="angle"><div class="name">3. Sell the Skill, Not Just the Service</div><div class="hl">"The biggest money in lashing isn't the fill. It's the training and the products."</div></div>
+            <div class="angle"><div class="name">4. Charge Like a Luxury Brand</div><div class="hl">"Stop being the cheapest lash tech in town. Start charging what your retention is worth."</div></div>
+            <div class="angle"><div class="name">5. From One Chair to a Brand</div><div class="hl">"I went from one lash chair to a salon, a supply brand, and 600+ students. Here's the path."</div></div>
+          </div></div>
+        </div>
+
+        <!-- 4 ADS -->
+        <div class="card reveal">
+          <div class="acc-head"><div class="acc-num">4</div><div class="acc-title">Ad Script Concepts (3)</div><div class="acc-icon">+</div></div>
+          <div class="acc-body"><div class="acc-inner">
+            <div class="ad">
+              <div class="badge">Direct Response</div>
+              <div class="hook">Hook: "If you're a lash artist who is fully booked and still not making real money, this is for you."</div>
+              <p style="margin-top:10px;">Being booked solid feels like winning, until you do the math and realize your calendar is full but your bank account is not. The problem isn't your skill. It's that you are pricing and running your business like a tech instead of a CEO. The Lash CEO Mastermind fixes both.</p>
+              <div class="cta">CTA: Apply now to see if you're a fit.</div>
+            </div>
+            <div class="ad">
+              <div class="badge">Proof-Led</div>
+              <div class="hook">Hook: "I went from one lash chair to a salon, a supply brand, and over 600 students. Here's what made the difference."</div>
+              <p style="margin-top:10px;">It was never about doing more sets. It was about pricing for retention, building a team, and turning what I know into training and products people pay for. I built one system to do all three, and now I'm handing it to lash artists ready to scale.</p>
+              <div class="cta">CTA: Apply for the Lash CEO Mastermind.</div>
+            </div>
+            <div class="ad">
+              <div class="badge">Value-First</div>
+              <div class="hook">Hook: "The biggest money in lashing isn't the fill. It's teaching the fill and selling the tools. Here's why."</div>
+              <p style="margin-top:10px;">One artist can only fill so many sets in a week, and that caps your income hard. But your knowledge and your product recommendations can sell while you sleep. The artists who break six figures stop trading hands for dollars and start building income that scales.</p>
+              <div class="cta">CTA: Want the full playbook? Apply to join.</div>
+            </div>
+          </div></div>
+        </div>
+
+        <!-- 5 LANDING -->
+        <div class="card reveal">
+          <div class="acc-head"><div class="acc-num">5</div><div class="acc-title">Landing Page Preview</div><div class="acc-icon">+</div></div>
+          <div class="acc-body"><div class="acc-inner">
+            <p class="lead">A full Lash CEO Mastermind sales page, built and live.</p>
+            <p>We designed the sales page in your feminine modern brand: clean, premium, and built to turn your audience into qualified applications. It carries the offer, the mechanism, the proof, and the application flow end to end. This is not a mockup. It is built and you can open it right now.</p>
+            <div class="btn-row"><a class="btn" href="https://andrei170.github.io/mish-michelle-sy-landing/" target="_blank" rel="noopener">View the live sales page</a></div>
+          </div></div>
+        </div>
+
+        <!-- 6 VSL -->
+        <div class="card reveal">
+          <div class="acc-head"><div class="acc-num">6</div><div class="acc-title">VSL Outline</div><div class="acc-icon">+</div></div>
+          <div class="acc-body"><div class="acc-inner">
+            <p class="lead">A 6-beat video sales letter built to convert your audience into applications.</p>
+            <div class="beat"><div class="b-num">Hook</div><div class="b-txt"><b>Booked but not making the money you should.</b> It's a business problem, not a talent problem.</div></div>
+            <div class="beat"><div class="b-num">Problem</div><div class="b-txt">Booked solid but capped, undercharging for the retention you deliver, and no team to take work off your hands.</div></div>
+            <div class="beat"><div class="b-num">Mechanism</div><div class="b-txt">The three systems: master retention and premium pricing, build the salon and team, become the educator.</div></div>
+            <div class="beat"><div class="b-num">Credibility</div><div class="b-txt">A roughly $1M brand, two salons, 600+ students, and a 40K artist community, all built from one chair.</div></div>
+            <div class="beat"><div class="b-num">Offer</div><div class="b-txt">The Lash CEO Mastermind stack: coaching, the curriculum, the community, and your training bundled in.</div></div>
+            <div class="beat"><div class="b-num">CTA</div><div class="b-txt">Application-only. Spots are limited so the room stays high-caliber.</div></div>
+          </div></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="process">
+    <div class="wrap">
+      <div class="eyebrow reveal">How We Run It</div>
+      <h2 class="reveal" style="text-align:center;font-size:clamp(1.6rem,4.5vw,2.4rem);">Done For You, One Operator</h2>
+      <div class="steps">
+        <div class="step reveal"><div class="s-num">1</div><p>We build the high-ticket offer and pull it out of your supply catalog so it stands on its own.</p></div>
+        <div class="step reveal"><div class="s-num">2</div><p>We build and connect the tech: VSL, application, and the email and SMS that follow up.</p></div>
+        <div class="step reveal"><div class="s-num">3</div><p>We drive your audience and your 40K community straight into it.</p></div>
+        <div class="step reveal"><div class="s-num">4</div><p>You coach. We run the machine. One operator, fully accountable.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-final">
+    <div class="wrap">
+      <h2 class="reveal">Ready to build this for real?</h2>
+      <p class="reveal">Everything above was built specifically for you, Mish. Imagine what we'd do with full access to your audience.</p>
+      <div class="reveal"><a class="btn" href="https://calendly.com/ag-copy/call-with-andrei" target="_blank" rel="noopener">Book a call with Andrei</a></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div class="wordmark"><span class="ag gold-text">AG</span><span class="co">Consulting</span></div>
+      <div>Built exclusively for Michelle Sy of Mish Esthetics.</div>
+    </div>
+  </footer>
+
+<script>
+  // Accordion
+  document.querySelectorAll('.acc-head').forEach(function(head){
+    head.addEventListener('click', function(){
+      var card = head.parentElement;
+      var body = card.querySelector('.acc-body');
+      var isOpen = card.classList.contains('open');
+      if(isOpen){
+        body.style.maxHeight = null;
+        card.classList.remove('open');
+      } else {
+        card.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // Reveal on scroll
+  var revealObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); revealObs.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ revealObs.observe(el); });
+
+  // Count-up
+  function runCount(el){
+    var target = parseInt(el.getAttribute('data-count'),10);
+    var dur = 1100, start = null;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts-start)/dur,1);
+      el.textContent = Math.floor(p*target).toString();
+      if(p<1) requestAnimationFrame(step);
+      else el.textContent = target.toString();
+    }
+    requestAnimationFrame(step);
+  }
+  var countObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ runCount(e.target); countObs.unobserve(e.target); }
+    });
+  }, {threshold:0.5});
+  document.querySelectorAll('[data-count]').forEach(function(el){ countObs.observe(el); });
+</script>
+</body>
+</html>
