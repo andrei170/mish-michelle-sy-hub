@@ -202,6 +202,82 @@
   footer{border-top:1px solid var(--border);padding:30px 0;text-align:center;color:var(--grey);font-size:0.82rem;}
   footer .wordmark{font-size:1rem;margin-bottom:8px;display:inline-block;}
 
+  /* SPOTLIGHT */
+  .spotlight{padding:54px 0 10px;background:var(--black);}
+  .spot-card{
+    position:relative;
+    border:1px solid rgba(201,151,58,0.55);
+    border-radius:20px;
+    background:
+      radial-gradient(600px 240px at 50% -20%, rgba(201,151,58,0.20), transparent 70%),
+      rgba(255,255,255,0.03);
+    box-shadow:0 0 0 1px rgba(201,151,58,0.18), 0 24px 70px rgba(201,151,58,0.20), 0 18px 50px rgba(0,0,0,0.55);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    padding:34px 30px 36px;
+    text-align:center;
+  }
+  .spot-card h2{font-size:clamp(1.55rem,4.4vw,2.4rem);margin:6px 0 12px;max-width:760px;margin-left:auto;margin-right:auto;}
+  .spot-card .spot-sub{color:var(--grey);max-width:620px;margin:0 auto 24px;font-size:clamp(1rem,2.3vw,1.12rem);}
+  .live-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid rgba(60,200,120,0.5);
+    background:rgba(60,200,120,0.08);
+    color:#5fe39a;
+    border-radius:999px;
+    padding:5px 13px;
+    font-size:0.68rem;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;
+    margin-bottom:18px;
+  }
+  .live-dot{
+    width:9px;height:9px;border-radius:50%;background:#3ec878;
+    box-shadow:0 0 0 0 rgba(62,200,120,0.7);
+    animation:livePulse 1.6s infinite;
+  }
+  @keyframes livePulse{
+    0%{box-shadow:0 0 0 0 rgba(62,200,120,0.6);}
+    70%{box-shadow:0 0 0 9px rgba(62,200,120,0);}
+    100%{box-shadow:0 0 0 0 rgba(62,200,120,0);}
+  }
+  .browser-frame{
+    max-width:900px;margin:0 auto 26px;
+    border:1px solid var(--border);
+    border-radius:14px;
+    overflow:hidden;
+    background:#15151b;
+    box-shadow:0 18px 50px rgba(0,0,0,0.55);
+  }
+  .browser-bar{
+    display:flex;align-items:center;gap:12px;
+    padding:11px 14px;
+    background:#1d1d24;
+    border-bottom:1px solid var(--border);
+  }
+  .browser-dots{display:flex;gap:7px;flex:0 0 auto;}
+  .browser-dots span{width:11px;height:11px;border-radius:50%;display:inline-block;}
+  .browser-dots .d1{background:#ff5f57;}
+  .browser-dots .d2{background:#febc2e;}
+  .browser-dots .d3{background:#28c840;}
+  .browser-url{
+    flex:1;
+    background:#0c0c11;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:7px 12px;
+    font-size:0.78rem;
+    color:var(--grey);
+    text-align:left;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    letter-spacing:0.01em;
+  }
+  .browser-frame iframe{display:block;}
+  .spot-card .btn{font-size:1.02rem;padding:16px 34px;}
+
+  @media(max-width:760px){
+    .spot-card{padding:26px 16px 28px;}
+    .browser-frame iframe{height:360px !important;}
+    .browser-url{font-size:0.68rem;}
+  }
+
   /* reveal */
   .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s ease;}
   .reveal.in{opacity:1;transform:none;}
@@ -242,6 +318,25 @@
       <p class="sub reveal">A complete high-ticket offer and marketing package created specifically for your business.</p>
     </div>
   </header>
+
+  <section class="spotlight">
+    <div class="wrap">
+      <div class="spot-card reveal">
+        <div class="live-badge"><span class="live-dot"></span>Live</div>
+        <div class="eyebrow">The Centerpiece</div>
+        <h2>I built you a live sales page for The Lash CEO Mastermind.</h2>
+        <p class="spot-sub">Your new high-ticket offer, fully designed and live right now. This is the actual page.</p>
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div>
+            <div class="browser-url">andrei170.github.io/mish-michelle-sy-landing</div>
+          </div>
+          <iframe src="https://andrei170.github.io/mish-michelle-sy-landing/" loading="lazy" title="Live sales page preview" style="width:100%;height:520px;border:0;background:#fff;"></iframe>
+        </div>
+        <a class="btn" href="https://andrei170.github.io/mish-michelle-sy-landing/" target="_blank" rel="noopener">Open the full sales page</a>
+      </div>
+    </div>
+  </section>
 
   <div class="stats">
     <div class="wrap">
